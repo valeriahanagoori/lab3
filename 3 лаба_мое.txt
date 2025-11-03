@@ -1,0 +1,95 @@
+1)	Задача: Вывести на экран имен всех файлов с указанным расширением, находящихся в каталоге,
+имя которого задается при запуске командного файла первым параметром. Расширение
+файлов задается вторым параметром
+
+@echo off
+echo finding files *.%2 in cataloge %1...
+dir %1\*.%2
+
+
+a.bat "Z:\ОССТ(2025-2026)\1-Мд-13\3лаб" txt
+
+2)	Задача: Среди введенных с клавиатуры целых чисел (использовать SET /P) найти наибольшее и
+наименьшее. Признак конца ввода знак -.
+
+:ExitLoop
+ECHO Min= %MIN%
+ECHO Max= %MAX%
+
+IF %Number% LEQ %MIN% SET MIN=%Number%
+IF %Number% GEQ %MAX% SET MAX=%Number%
+GOTO BegLoop
+
+@Echo OFF
+:BegLoop
+SET /P Number=enter number
+if %number% ==- goto ExitLoop
+
+IF NOT DEFINED MIN SET MIN=%Number%
+IF NOT DEFINED MAX SET MAX=%Number% 
+
+
+Z:\ОССТ(2025-2026)\1-Мд-13\Андрусяк\lab2>b.bat Z:\ОССТ(2025-2026)\1-Мд-13\Андрусяк\lab2
+enter number21
+enter number55
+enter number44
+enter number-
+Min= 21
+Max= 55
+
+
+
+3)	Задача: В заданном каталоге и его подкаталогах найти общее количество подкаталогов. На
+экран вывести только требуемый результат(число)
+
+Z:\ОССТ(2025-2026)\1-Мд-13\Андрусяк\lab2>c.bat Z:\ОССТ(2025-2026)\1-Мд-13\Андрусяк
+number of sundirectories: 32
+
+4) 	Задача: Создать резервную копию важной папки на вашем компьютере.
+
+
+5)	Задача: Подсчитать сумму двух чисел и вывести результат на экран.
+
+Z:\ОССТ(2025-2026)\1-Мд-13\Андрусяк\lab2>e.bat
+first: 1
+second: 44
+sum  and  is 45
+
+
+@echo off
+set /p num1=first: 
+set /p num2=second: 
+set /a sum=num1+num2
+echo sum %num% and %num% is %sum%
+pause
+
+6)	Задача: Вычисление и вывод на экран значения факториала целого числа, задаваемого при запуске
+	КФ. Предусмотреть проверку заданного значения и при задании отрицательного значения или
+	значения, превышающего максимально возможную величину, выводить соответствующие
+	сообщения. Для проверки правильности вычислений использовать калькулятор
+f.bat 4
+4!=24
+
+
+@ECHO OFF
+IF %1 LEQ 0 GOTO Exit
+IF %1 GEQ 50 GOTO Exit
+
+
+SET /A n=%1
+SET /A f=%1
+:BegLoop
+
+IF %n% == 1 GOTO Loop
+SET /A n = n-1
+SET /A f = f*n
+GOTO BegLoop
+
+:Loop
+ECHO %1!=%f%
+Exit /b
+:Exit
+
+
+ECHO not correnct parameter
+Exit /b
